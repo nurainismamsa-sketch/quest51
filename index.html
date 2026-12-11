@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#bfe7ff">
+  <meta name="description" content="QUEST 51 — perjalanan IELTS dan murajaah 51 hari.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>QUEST 51</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="QUEST 51 beranda">
+      <span class="brand-mark">✦</span>
+      <span>QUEST <b>51</b></span>
+    </a>
+    <div class="streak" title="Streak belajar">🔥 <span id="streak">0</span></div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR 51-DAY ADVENTURE</p>
+        <h1>Hai, learner! <span>૮ ˶ᵔ ᵕ ᵔ˶ ა</span></h1>
+        <p class="muted">Satu langkah kecil hari ini, satu progres besar nanti.</p>
+      </div>
+      <div class="mascot" aria-hidden="true">🐳</div>
+    </section>
+
+    <section class="day-card">
+      <div>
+        <p class="eyebrow">CURRENT LEVEL</p>
+        <h2>Day <span id="day-number">1</span> <span class="day-tag">Let's go!</span></h2>
+        <p class="muted">12 Desember 2026 · Hari pertama perjalananmu</p>
+      </div>
+      <div class="day-progress">
+        <div class="progress-ring"><span id="day-percent">0%</span></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-icon">⭐</span>
+        <p class="muted">Total XP</p>
+        <strong id="xp">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <p class="muted">Quest selesai</p>
+        <strong id="completed">0/4</strong>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">TODAY'S MISSIONS</p><h2>Daily quests</h2></div>
+      <span class="tiny-pill">+ XP</span>
+    </section>
+
+    <section class="quest-list" id="quest-list">
+      <label class="quest">
+        <input type="checkbox" data-xp="30">
+        <span class="quest-icon blue">📖</span>
+        <span class="quest-copy"><b>IELTS — Main lesson</b><small>Pelajari satu konsep utama · 45 menit</small></span>
+        <span class="quest-xp">+30 XP</span>
+      </label>
+      <label class="quest">
+        <input type="checkbox" data-xp="25">
+        <span class="quest-icon lilac">🔎</span>
+        <span class="quest-copy"><b>IELTS — Practice</b><small>Latihan dan periksa jawaban · 30 menit</small></span>
+        <span class="quest-xp">+25 XP</span>
+      </label>
+      <label class="quest">
+        <input type="checkbox" data-xp="30">
+        <span class="quest-icon mint">📚</span>
+        <span class="quest-copy"><b>Murajaah — Main round</b><small>Target hari ini sesuai jadwal · 45 menit</small></span>
+        <span class="quest-xp">+30 XP</span>
+      </label>
+      <label class="quest">
+        <input type="checkbox" data-xp="20">
+        <span class="quest-icon peach">🧠</span>
+        <span class="quest-copy"><b>Murajaah — Recall</b><small>Tes ulang bagian yang perlu diperkuat · 30 menit</small></span>
+        <span class="quest-xp">+20 XP</span>
+      </label>
+    </section>
+
+    <section class="reward-card">
+      <div class="reward-art">🎁</div>
+      <div class="reward-copy">
+        <p class="eyebrow">MYSTERY REWARD</p>
+        <h2>Hadiah rahasia menunggumu!</h2>
+        <p class="muted">Selesaikan semua quest untuk membuka kejutan hari ini.</p>
+        <button id="reward-button" disabled>Buka hadiah</button>
+        <p id="reward-result" class="reward-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="note-card">
+      <h2>✍️ Daily reflection</h2>
+      <label for="reflection">Apa satu hal yang lebih kamu kuasai hari ini?</label>
+      <textarea id="reflection" rows="3" placeholder="Tulis progres kecilmu di sini..."></textarea>
+      <button class="save-button" id="save-note">Simpan catatan</button>
+      <span id="save-status" class="muted" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a class="active" href="#"><span>⌂</span>Home</a>
+    <a href="#quest-list"><span>✦</span>Quests</a>
+    <a href="#reward-button"><span>🎁</span>Rewards</a>
+    <a href="#reflection"><span>▤</span>Progress</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

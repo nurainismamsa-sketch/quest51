@@ -1,0 +1,10 @@
+{
+  "name": "QUEST 51",
+  "short_name": "QUEST 51",
+  "description": "Perjalanan 51 hari IELTS dan murajaah.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5faff",
+  "theme_color": "#bfe7ff",
+  "icons": []
+}
