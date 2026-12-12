@@ -59,11 +59,30 @@
         <div class="page-intro"><p class="eyebrow">PICK YOUR NEXT STEP</p><h1>Quest board <span>✧</span></h1><p class="muted">Dua perjalanan, satu tujuan: berkembang.</p></div>
         <div class="category-grid">
           <article class="category-card ielts-card"><div class="category-icon">📘</div><div><p class="eyebrow">LANGUAGE WORLD</p><h2>IELTS Academy</h2><p>Build your English skills, one quest at a time.</p></div><span class="category-arrow">↗</span></article>
-          <article class="category-card mura-card"><div class="category-icon">🌙</div><div><p class="eyebrow">MURAJAAH WORLD</p><h2>Murajaah Garden</h2><p>Strengthen your memorisation with steady review.</p></div><span class="category-arrow">↗</span></article>
+          <article class="category-card mura-card" id="openGarden" role="button" tabindex="0"><div class="category-icon">🌙</div><div><p class="eyebrow">MURAJAAH WORLD</p><h2>Murajaah Garden</h2><p>Strengthen your memorisation with steady review.</p></div><span class="category-arrow">↗</span></article>
         </div>
         <div class="section-heading"><div><p class="eyebrow">TODAY</p><h2>All missions</h2></div><span class="day-chip blue">DAY 01</span></div>
         <div class="quest-list" id="allQuestList"></div>
         <div class="gentle-note">💙 Progress is not about being perfect. It is about returning to your goals.</div>
+      </section>
+
+      <section class="screen" id="gardenScreen">
+        <button class="text-button back-button" id="gardenBack">← Back to quests</button>
+        <div class="page-intro"><p class="eyebrow">MURAJAAH WORLD</p><h1>Murajaah Garden <span>🌙</span></h1><p class="muted">Catat bagian yang perlu diperkuat. Pelan-pelan, sampai lebih mantap.</p></div>
+        <div class="garden-flow"><span>① Diagnose</span><i>→</i><span>② Strengthen</span><i>→</i><span>③ Recall</span><i>→</i><span>④ Recheck</span></div>
+        <div class="garden-stats"><div><strong id="pendingCount">0</strong><small>Need review</small></div><div><strong id="fixedCount">0</strong><small>Rechecked</small></div><div><strong id="gardenTotal">0</strong><small>Total records</small></div></div>
+        <section class="reflection-card garden-form-card">
+          <p class="eyebrow">01 · DIAGNOSE</p><h2>Tambahkan weak spot</h2><p class="muted garden-help">Catat lokasi dan jenis kesalahan. Tidak perlu menulis teks ayat di aplikasi.</p>
+          <form id="weakSpotForm">
+            <label for="spotJuz">Juz</label><select id="spotJuz" required><option value="">Pilih juz</option></select>
+            <label for="spotLocation">Halaman / penanda pribadi</label><input id="spotLocation" maxlength="60" placeholder="Contoh: halaman 12 / awal halaman" required>
+            <label for="spotType">Jenis kesulitan</label><select id="spotType" required><option value="">Pilih jenis kesulitan</option><option value="continuation">Lupa kelanjutan ayat</option><option value="similar">Tertukar ayat mirip</option><option value="opening">Lupa awal ayat / halaman</option><option value="fluency">Sering berhenti / kurang lancar</option></select>
+            <label for="spotNote">Catatan singkat (opsional)</label><textarea id="spotNote" rows="2" maxlength="180" placeholder="Misalnya: sering tertukar saat masuk ke bagian berikutnya..."></textarea>
+            <button class="primary-button" type="submit">＋ Add to Review Queue</button><span class="saved-note" id="spotSaved"></span>
+          </form>
+        </section>
+        <section class="reflection-card"><div class="section-heading compact"><div><p class="eyebrow">02 · YOUR REVIEW QUEUE</p><h2>Parts to strengthen</h2></div><span class="mini-icon">🪴</span></div><div class="filter-row"><button class="filter-chip active" data-filter="all">All</button><button class="filter-chip" data-filter="Priority">Priority</button><button class="filter-chip" data-filter="Review">Review</button><button class="filter-chip" data-filter="Recheck">Recheck</button></div><div id="reviewQueue" class="review-queue"><p class="empty-state">Belum ada weak spot. Tambahkan catatan pertama di atas.</p></div></section>
+        <section class="reflection-card"><p class="eyebrow">HOW TO STRENGTHEN</p><h2>Metode sesuai kesulitan</h2><div class="method-list"><div><b>🔁 Kelanjutan ayat</b><p>Ulang dari bagian pemicu sampai sambungannya lancar, lalu coba recall tanpa melihat.</p></div><div><b>🔎 Ayat mirip</b><p>Bandingkan kata pembeda dan minta guru membantu mengecek bagian yang sering tertukar.</p></div><div><b>🌱 Awal ayat / halaman</b><p>Latih mengingat pembuka ayat atau halaman, kemudian sambungkan ke urutan berikutnya.</p></div><div><b>🎧 Kelancaran</b><p>Ulang satu rangkaian dengan tenang. Jika masih sering berhenti, minta guru menyimak.</p></div></div></section>
       </section>
 
       <section class="screen" id="mapScreen">
