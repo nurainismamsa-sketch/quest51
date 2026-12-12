@@ -1,19 +1,17 @@
-QUEST 51 — Starter project
+QUEST 51 — Visual redesign v2
 
-Isi folder:
-- index.html: struktur halaman aplikasi
-- style.css: desain baby blue, white, black, pastel
-- app.js: XP, checklist quest, mystery reward, catatan, localStorage
-- manifest.json: identitas PWA
-- service-worker.js: cache dasar agar aplikasi bisa dibuka offline setelah pertama kali dimuat
+This is a redesigned starter interface for the QUEST 51 PWA.
+Files:
+- index.html
+- style.css
+- app.js
+- manifest.json
+- service-worker.js
 
-Cara mencoba:
-1. Ekstrak ZIP.
-2. Upload folder ke layanan hosting statis yang mendukung HTTPS (misalnya GitHub Pages atau Netlify).
-3. Buka URL website dari Chrome Android.
-4. Pilih menu browser > "Add to Home screen" / "Install app".
+Upload all files to the root of the existing GitHub repository, replacing files with the same names. Keep GitHub Pages set to Deploy from branch: main / (root).
 
-Catatan:
-- PWA/service worker membutuhkan HTTPS atau localhost.
-- Data awal disimpan di browser/perangkat yang digunakan (localStorage), belum tersinkron antarperangkat.
-- Jadwal dan target pada tampilan ini masih contoh Day 1; belum menjadi kalender 51 hari final.
+Important:
+- This version improves the visual design and navigation.
+- The 51-day schedule, detailed IELTS curriculum, Murajaah targets and final reward milestones are still placeholders and should be finalized with the user before use.
+- Progress is stored locally in the browser with localStorage. It does not sync between devices.
+- Service worker and installability require HTTPS.

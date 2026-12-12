@@ -1,116 +1,105 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#bfe7ff">
-  <meta name="description" content="QUEST 51 — perjalanan IELTS dan murajaah 51 hari.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dff5ff">
+  <meta name="description" content="QUEST 51 — your 51-day learning adventure">
+  <title>QUEST 51</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
-  <title>QUEST 51</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="QUEST 51 beranda">
-      <span class="brand-mark">✦</span>
-      <span>QUEST <b>51</b></span>
-    </a>
-    <div class="streak" title="Streak belajar">🔥 <span id="streak">0</span></div>
-  </header>
-
-  <main class="container">
-    <section class="welcome">
-      <div>
-        <p class="eyebrow">YOUR 51-DAY ADVENTURE</p>
-        <h1>Hai, learner! <span>૮ ˶ᵔ ᵕ ᵔ˶ ა</span></h1>
-        <p class="muted">Satu langkah kecil hari ini, satu progres besar nanti.</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="QUEST 51 Home">
+        <span class="brand-mark">✦</span><span>QUEST <b>51</b></span>
+      </a>
+      <div class="top-stats">
+        <span class="pill"><span>🔥</span><b id="streak">0</b></span>
+        <span class="pill xp-pill"><span>✧</span><b id="topXp">0 XP</b></span>
+        <button class="avatar-button" id="avatarButton" aria-label="Open profile">🐳</button>
       </div>
-      <div class="mascot" aria-hidden="true">🐳</div>
-    </section>
+    </header>
 
-    <section class="day-card">
-      <div>
-        <p class="eyebrow">CURRENT LEVEL</p>
-        <h2>Day <span id="day-number">1</span> <span class="day-tag">Let's go!</span></h2>
-        <p class="muted">12 Desember 2026 · Hari pertama perjalananmu</p>
-      </div>
-      <div class="day-progress">
-        <div class="progress-ring"><span id="day-percent">0%</span></div>
-      </div>
-    </section>
+    <main id="mainContent">
+      <section class="screen active" id="homeScreen">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR 51-DAY ADVENTURE</p>
+            <h1>Hai, learner! <span class="wave">✧</span></h1>
+            <p class="muted">Satu langkah kecil hari ini, satu progress besar nanti.</p>
+          </div>
+          <div class="mascot-wrap"><span class="sparkle s1">✦</span><span class="mascot">🐳</span><span class="sparkle s2">✧</span></div>
+        </div>
 
-    <section class="stats-grid">
-      <article class="stat-card">
-        <span class="stat-icon">⭐</span>
-        <p class="muted">Total XP</p>
-        <strong id="xp">0</strong>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon">🎯</span>
-        <p class="muted">Quest selesai</p>
-        <strong id="completed">0/4</strong>
-      </article>
-    </section>
+        <section class="hero-card">
+          <div class="hero-top"><span class="eyebrow light">CURRENT JOURNEY</span><span class="day-chip" id="dayChip">DAY 01 / 51</span></div>
+          <div class="hero-main"><div><h2 id="dayTitle">The Beginning</h2><p id="dayDate">12 Desember 2026 · Hari pertama petualanganmu</p></div><div class="ring" id="progressRing"><span id="percent">0%</span></div></div>
+          <div class="progress-track"><span id="mainProgress"></span></div>
+          <div class="hero-bottom"><span>🌱 Keep growing at your own pace</span><b id="doneCount">0 / 4 quests</b></div>
+        </section>
 
-    <section class="section-heading">
-      <div><p class="eyebrow">TODAY'S MISSIONS</p><h2>Daily quests</h2></div>
-      <span class="tiny-pill">+ XP</span>
-    </section>
+        <div class="section-heading"><div><p class="eyebrow">TODAY'S MISSIONS</p><h2>Daily quests</h2></div><button class="text-button" data-go="quests">See all ↗</button></div>
+        <div class="quest-list" id="homeQuestList"></div>
 
-    <section class="quest-list" id="quest-list">
-      <label class="quest">
-        <input type="checkbox" data-xp="30">
-        <span class="quest-icon blue">📖</span>
-        <span class="quest-copy"><b>IELTS — Main lesson</b><small>Pelajari satu konsep utama · 45 menit</small></span>
-        <span class="quest-xp">+30 XP</span>
-      </label>
-      <label class="quest">
-        <input type="checkbox" data-xp="25">
-        <span class="quest-icon lilac">🔎</span>
-        <span class="quest-copy"><b>IELTS — Practice</b><small>Latihan dan periksa jawaban · 30 menit</small></span>
-        <span class="quest-xp">+25 XP</span>
-      </label>
-      <label class="quest">
-        <input type="checkbox" data-xp="30">
-        <span class="quest-icon mint">📚</span>
-        <span class="quest-copy"><b>Murajaah — Main round</b><small>Target hari ini sesuai jadwal · 45 menit</small></span>
-        <span class="quest-xp">+30 XP</span>
-      </label>
-      <label class="quest">
-        <input type="checkbox" data-xp="20">
-        <span class="quest-icon peach">🧠</span>
-        <span class="quest-copy"><b>Murajaah — Recall</b><small>Tes ulang bagian yang perlu diperkuat · 30 menit</small></span>
-        <span class="quest-xp">+20 XP</span>
-      </label>
-    </section>
+        <section class="reward-banner">
+          <div class="gift-art">🎁</div><div class="reward-copy"><p class="eyebrow">MYSTERY REWARD</p><h3>A little surprise is waiting!</h3><p class="muted" id="rewardHint">Complete today's quests to unlock your surprise.</p></div><button class="round-arrow" id="rewardButton" aria-label="Open reward">→</button>
+        </section>
 
-    <section class="reward-card">
-      <div class="reward-art">🎁</div>
-      <div class="reward-copy">
-        <p class="eyebrow">MYSTERY REWARD</p>
-        <h2>Hadiah rahasia menunggumu!</h2>
-        <p class="muted">Selesaikan semua quest untuk membuka kejutan hari ini.</p>
-        <button id="reward-button" disabled>Buka hadiah</button>
-        <p id="reward-result" class="reward-result" aria-live="polite"></p>
-      </div>
-    </section>
+        <section class="reflection-card">
+          <div class="section-heading compact"><div><p class="eyebrow">END-OF-DAY JOURNAL</p><h2>Little wins ✍️</h2></div><span class="mini-icon">☁️</span></div>
+          <label for="reflection">Apa satu hal yang lebih kamu kuasai hari ini?</label>
+          <textarea id="reflection" placeholder="Tulis progress kecilmu di sini..."></textarea>
+          <button class="primary-button small" id="saveReflection">Save my note</button><span class="saved-note" id="savedNote"></span>
+        </section>
+      </section>
 
-    <section class="note-card">
-      <h2>✍️ Daily reflection</h2>
-      <label for="reflection">Apa satu hal yang lebih kamu kuasai hari ini?</label>
-      <textarea id="reflection" rows="3" placeholder="Tulis progres kecilmu di sini..."></textarea>
-      <button class="save-button" id="save-note">Simpan catatan</button>
-      <span id="save-status" class="muted" aria-live="polite"></span>
-    </section>
-  </main>
+      <section class="screen" id="questsScreen">
+        <div class="page-intro"><p class="eyebrow">PICK YOUR NEXT STEP</p><h1>Quest board <span>✧</span></h1><p class="muted">Dua perjalanan, satu tujuan: berkembang.</p></div>
+        <div class="category-grid">
+          <article class="category-card ielts-card"><div class="category-icon">📘</div><div><p class="eyebrow">LANGUAGE WORLD</p><h2>IELTS Academy</h2><p>Build your English skills, one quest at a time.</p></div><span class="category-arrow">↗</span></article>
+          <article class="category-card mura-card"><div class="category-icon">🌙</div><div><p class="eyebrow">MURAJAAH WORLD</p><h2>Murajaah Garden</h2><p>Strengthen your memorisation with steady review.</p></div><span class="category-arrow">↗</span></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">TODAY</p><h2>All missions</h2></div><span class="day-chip blue">DAY 01</span></div>
+        <div class="quest-list" id="allQuestList"></div>
+        <div class="gentle-note">💙 Progress is not about being perfect. It is about returning to your goals.</div>
+      </section>
 
-  <nav class="bottom-nav" aria-label="Navigasi utama">
-    <a class="active" href="#"><span>⌂</span>Home</a>
-    <a href="#quest-list"><span>✦</span>Quests</a>
-    <a href="#reward-button"><span>🎁</span>Rewards</a>
-    <a href="#reflection"><span>▤</span>Progress</a>
-  </nav>
+      <section class="screen" id="mapScreen">
+        <div class="page-intro"><p class="eyebrow">YOUR ADVENTURE MAP</p><h1>51 little steps <span>🗺️</span></h1><p class="muted">Unlock each day by showing up. Your journey is still yours.</p></div>
+        <div class="map-summary"><div><span class="map-number" id="mapDay">01</span><p>DAY</p></div><div class="map-line"></div><div><span class="map-number">51</span><p>DESTINATION</p></div><div class="map-badge">🏆</div></div>
+        <div class="map-path" id="mapPath"></div>
+        <p class="map-footnote">The full daily schedule will be added after we finalize your IELTS and Murajaah plan.</p>
+      </section>
 
+      <section class="screen" id="progressScreen">
+        <div class="page-intro"><p class="eyebrow">YOUR GROWTH JOURNAL</p><h1>Look how far ✨</h1><p class="muted">Every small effort counts.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>⭐</span><strong id="totalXp">0</strong><p>Total XP</p></article>
+          <article class="stat-card"><span>🔥</span><strong id="statStreak">0</strong><p>Day streak</p></article>
+          <article class="stat-card"><span>🎯</span><strong id="totalDone">0</strong><p>Quests completed</p></article>
+          <article class="stat-card"><span>🏅</span><strong id="level">1</strong><p>Current level</p></article>
+        </div>
+        <section class="reflection-card progress-card"><p class="eyebrow">YOUR NEXT MILESTONE</p><h2 id="levelTitle">Curious Starter</h2><p class="muted" id="levelDescription">Earn XP from your daily quests to level up.</p><div class="progress-track"><span id="levelProgress"></span></div><p class="tiny" id="levelXp">0 / 100 XP to next level</p></section>
+        <section class="reflection-card"><p class="eyebrow">A NOTE TO YOURSELF</p><h2>Keep this in mind 💌</h2><p class="muted">You do not need to finish everything perfectly to make meaningful progress. Rest, adjust, and continue.</p></section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-screen="homeScreen"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-screen="questsScreen"><span>✧</span><small>Quests</small></button>
+      <button class="nav-item" data-screen="mapScreen"><span>🗺</span><small>Adventure</small></button>
+      <button class="nav-item" data-screen="progressScreen"><span>▥</span><small>Progress</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="rewardModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-gift">🎀</div><p class="eyebrow">MYSTERY BOX</p><h2 id="rewardTitle">A little treat!</h2><p id="rewardText" class="muted">You showed up for yourself today.</p><button class="primary-button" id="claimReward">Lovely!</button>
+    </div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
